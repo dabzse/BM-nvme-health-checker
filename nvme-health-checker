@@ -1,0 +1,24 @@
+#!/bin/sh
+#
+# Portable launcher for the desktop GUI.
+#
+# Locates the project from its own (symlink-resolved) path, so it can be run
+# from any working directory, moved to a different folder, or symlinked onto
+# your PATH.  Reading SMART data requires root, so unless already root the
+# script re-runs itself through sudo.
+#
+set -e
+
+self=$0
+if command -v readlink >/dev/null 2>&1; then
+	resolved=$(readlink -f -- "$0" 2>/dev/null || true)
+	[ -n "$resolved" ] && self=$resolved
+fi
+root=$(CDPATH= cd -- "$(dirname -- "$self")" && pwd)
+
+if [ "$(id -u)" -ne 0 ]; then
+	exec sudo "$self" "$@"
+fi
+
+cd "$root"
+exec python3 -m nvme_health gui "$@"

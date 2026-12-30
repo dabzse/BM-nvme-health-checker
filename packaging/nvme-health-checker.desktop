@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=NVMe / SSD / HDD / USB Health Checker
+GenericName=Disk Health Checker
+Comment=Read SMART health data for NVMe, SSD, HDD and USB drives
+Exec=nvme-health-checker
+Icon=nvme-health-checker
+Terminal=true
+Categories=System;Monitor;
+Keywords=SMART;disk;drive;ssd;hdd;nvme;usb;health;
+StartupNotify=true
+StartupWMClass=nvme-health-checker

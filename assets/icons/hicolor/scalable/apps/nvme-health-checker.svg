@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>NVMe / SSD / HDD / USB Health Checker</title>
+  <rect x="0" y="0" width="256" height="256" rx="46" ry="46" fill="#2e8b57"/>
+  <path d="M66 133 L112 179 L192 82" fill="none" stroke="#ffffff"
+        stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
