@@ -14,6 +14,7 @@ import queue
 import sys
 import threading
 import time
+import webbrowser
 from collections.abc import Callable
 
 from . import __version__
@@ -693,18 +694,38 @@ class GuiApp:
         ttk.Label(frame, text=APP_NAME, font=("TkDefaultFont", 12, "bold")).pack(anchor=tk.W)
         ttk.Label(frame, text=f"Version {APP_VERSION}").pack(anchor=tk.W, pady=(2, 12))
 
+        import tkinter.font as tkfont
+
         rows = (
-            ("Developer", APP_DEVELOPER),
-            ("E-mail", APP_EMAIL),
-            ("Repository", APP_REPO),
+            ("Developer", APP_DEVELOPER, None),
+            ("E-mail", APP_EMAIL, f"mailto:{APP_EMAIL}"),
+            ("Repository", APP_REPO, APP_REPO),
         )
+        link_font = tkfont.nametofont("TkDefaultFont").copy()
+        link_font.configure(underline=True)
+        about._link_font = link_font  # keep reference while dialog is open
+
         grid = ttk.Frame(frame)
         grid.pack(fill=tk.X)
-        for row, (label, value) in enumerate(rows):
+        for row, (label, value, url) in enumerate(rows):
             ttk.Label(grid, text=f"{label}:", foreground="#7f8c8d").grid(
                 row=row, column=0, sticky=tk.W, padx=(0, 10), pady=1
             )
-            ttk.Label(grid, text=value).grid(row=row, column=1, sticky=tk.W, pady=1)
+            if url:
+                value_label = ttk.Label(
+                    grid,
+                    text=value,
+                    foreground="#1a73e8",
+                    font=link_font,
+                    cursor="hand2",
+                )
+                value_label.bind(
+                    "<Button-1>",
+                    lambda _event, target=url: webbrowser.open(target),
+                )
+            else:
+                value_label = ttk.Label(grid, text=value)
+            value_label.grid(row=row, column=1, sticky=tk.W, pady=1)
 
         ttk.Button(frame, text="Close", command=about.destroy).pack(anchor=tk.E, pady=(16, 0))
 
